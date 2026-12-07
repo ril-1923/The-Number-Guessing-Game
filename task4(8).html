@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #game {
+            max-width: 400px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        #message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="game">
+        <h2>Number Guessing Game</h2>
+        <p>Guess a number between 1 and 100. You have 7 attempts.</p>
+        <input type="number" id="guessInput" min="1" max="100" placeholder="Enter your guess">
+        <button onclick="makeGuess()">Submit Guess</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        // Generate random number between 1 and 100
+        const targetNumber = Math.floor(Math.random() * 100) + 1;
+        let attemptsUsed = 0;
+        const maxAttempts = 7;
+        let gameOver = false;
+
+        function makeGuess() {
+            if (gameOver) return;
+
+            const guessField = document.getElementById("guessInput");
+            const messageDiv = document.getElementById("message");
+            const guess = parseInt(guessField.value, 10);
+
+            // Input validation
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                messageDiv.textContent = "Please enter a valid number between 1 and 100.";
+                return;
+            }
+
+            attemptsUsed++;
+
+            if (guess === targetNumber) {
+                messageDiv.textContent = `Correct! You guessed the number in ${attemptsUsed} attempt(s).`;
+                gameOver = true;
+            } else if (guess > targetNumber) {
+                messageDiv.textContent = "Too high!";
+            } else {
+                messageDiv.textContent = "Too low!";
+            }
+
+            // Check if attempts are exhausted
+            if (!gameOver && attemptsUsed >= maxAttempts) {
+                messageDiv.textContent = `Game over! The number was ${targetNumber}. Attempts used: ${attemptsUsed}.`;
+                gameOver = true;
+            }
+
+            guessField.value = ""; 
+            guessField.focus();    
+        }
+    </script>
+</body>
+</html>
